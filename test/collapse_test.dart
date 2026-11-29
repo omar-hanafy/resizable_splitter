@@ -205,9 +205,11 @@ void main() {
     expect(startWidth(tester), closeTo(0, 1e-6));
 
     // Re-assign the identical state.
-    controller.value = controller.value;
+    final collapsedState = controller.value;
+    controller.value = collapsedState;
     await tester.pump();
 
+    expect(controller.value, collapsedState);
     expect(controller.isCollapsed, isTrue);
     expect(controller.collapsedPane, SplitterPane.start);
     expect(startWidth(tester), closeTo(0, 1e-6));

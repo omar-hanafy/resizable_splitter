@@ -1,0 +1,8 @@
+include: ../analysis_options.yaml
+
+linter:
+  rules:
+    # Test helpers and fixture widgets describe the case they exercise.
+    public_member_api_docs: false
+    prefer_const_constructors: false
+    prefer_const_literals_to_create_immutables: false

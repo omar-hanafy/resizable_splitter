@@ -87,7 +87,9 @@ void main() {
       // Re-assigning the identical value must not clear the collapse, and must
       // not notify - nothing changed. (The historic setter mutated the collapse
       // flag before the equality check, desyncing state from the UI.)
-      controller.value = controller.value;
+      final collapsedState = controller.value;
+      controller.value = collapsedState;
+      expect(controller.value, collapsedState);
       expect(controller.isCollapsed, isTrue);
       expect(notifications, 1);
 
