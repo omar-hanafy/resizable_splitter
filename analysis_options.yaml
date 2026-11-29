@@ -15,6 +15,13 @@ linter:
 
     library_private_types_in_public_api: true
 
+    # Catch dropped futures, unclosed subscriptions, and invalid error paths.
+    unawaited_futures: true
+    cancel_subscriptions: true
+    only_throw_errors: true
+    throw_in_finally: true
+    no_self_assignments: true
+
     # --- Sensible preferences that rarely cause churn ---
     prefer_single_quotes: true
     prefer_const_constructors: true
@@ -22,7 +29,6 @@ linter:
 
     # --- Turn OFF chatty / conflicting style nits ---
     prefer_relative_imports: false          # conflicts with package imports
-    lines_longer_than_80_chars: true       # let formatter/IDE handle this
     constant_identifier_names: false        # don’t fight existing APIs
     avoid_print: false                      # allow prints in packages by default
     avoid_redundant_argument_values: false
@@ -30,6 +36,11 @@ linter:
     # You can re-enable more rules later per repo as you like.
 
 analyzer:
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+
   # Keep analyzer from touching codegen / tool output
   exclude:
     - "**/*.g.dart"
